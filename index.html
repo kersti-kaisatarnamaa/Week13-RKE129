@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="et">
 <head>
@@ -16,9 +15,9 @@ html
       </div>
 
       <nav class="nav" aria-label="Primary">
-        <a href="#experience">Experience</a>
-        <a href="#competencies">Competencies</a>
-        <a href="#contact" class="nav-btn">Contact</a>
+        <a href="#experience">Töökogemus</a>
+        <a href="#competencies">Oskused</a>
+        <a href="#contact" class="nav-btn">Kontaktinfo</a>
       </nav>
     </header>
 
@@ -33,8 +32,26 @@ html
           </p>
         </div>
 
-        <div class="hero-media">
-          <img src="images/Portree.jpg" alt="Portree" />
+        <div
+          class="hero-media carousel"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Portreefotod"
+          tabindex="0"
+        >
+          <div class="carousel-track">
+            <img src="images/Portree.jpg" alt="Kersti-Kaisa Tarnamaa portrait 1" class="carousel-slide" />
+            <img src="images/Portree2.jpg" alt="Kersti-Kaisa Tarnamaa portrait 2" class="carousel-slide" />
+          </div>
+
+          <button type="button" class="carousel-btn prev" aria-label="Eelmine foto">
+            &#8249;
+          </button>
+          <button type="button" class="carousel-btn next" aria-label="Järgmine foto">
+            &#8250;
+          </button>
+
+          <div class="carousel-dots" aria-label="Vali foto"></div>
         </div>
       </section>
 
@@ -95,7 +112,7 @@ html
               <div class="contact-row">
                 <dt>LinkedIn</dt>
                 <dd>
-                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="underline-link">
+                  <a href="https://www.linkedin.com/in/kersti-kaisa-tarnamaa-78a4191a2/" target="_blank" rel="noopener noreferrer" class="underline-link">
                     Kersti-Kaisa Tarnamaa
                   </a>
                 </dd>
@@ -110,5 +127,7 @@ html
       <p>Kersti-Kaisa / CV</p>
     </footer>
   </div>
+
+  <script src="js/carousel.js"></script>
 </body>
 </html>
