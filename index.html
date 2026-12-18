@@ -7,6 +7,20 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <script>
+    fetch('./Data.json')
+      .then(response => {
+        if (!response.ok) throw new Error('HTTP viga: ' + response.status);
+        return response.json();
+      })
+      .then(data => {
+        document.getElementById('Nimi').textContent = data.Nimi;
+        document.getElementById('Email').textContent = data.Email;
+        document.getElementById('Vanus').textContent = data.Vanus;
+        document.getElementById('Linkedin').textContent = data.Linkedin;
+      })
+      .catch(error => console.error('JSON laadimine ebaõnnestus:', error));
+  </script>
   <div class="page">
     <header class="topbar">
       <div class="brand">
@@ -25,7 +39,8 @@
       <section class="hero">
         <div class="hero-copy">
           <p class="eyebrow">CURRICULUM VITAE</p>
-          <h1>Kersti-Kaisa Tarnamaa</h1>
+          <h1 id="Nimi">Info lukus?</h1> 
+          <p id="Vanus">Järelikult puudub JSON</p>
           <p class="subtitle">Kliendi Haldur</p>
           <p class="lead">
             Ma teen koostööd meie klientidega, et kindlustada kõigi osapoolte jätkuvat kasvu
@@ -104,16 +119,15 @@
               <div class="contact-row">
                 <dt>Email</dt>
                 <dd>
-                  <a href="mailto:Kersti-kaisa.tarnamaa@tktk.ee">
-                    Kersti-kaisa.tarnamaa@tktk.ee
+                  <a id="Email">
+                    kus json?
                   </a>
                 </dd>
               </div>
               <div class="contact-row">
                 <dt>LinkedIn</dt>
                 <dd>
-                  <a href="https://www.linkedin.com/in/kersti-kaisa-tarnamaa-78a4191a2/" target="_blank" rel="noopener noreferrer" class="underline-link">
-                    Kersti-Kaisa Tarnamaa
+                  <a id="Linkedin">Json puudu
                   </a>
                 </dd>
               </div>
